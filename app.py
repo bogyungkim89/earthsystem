@@ -121,14 +121,13 @@ with tab_atmo:
     
     with col_controls:
         st.subheader("온도 변화 조건")
-        # 모두 체크 해제된 상태로 시작 (value=False)
-        show_earth_rad = st.checkbox("지구 복사 에너지 방출", value=False)
+        # 요청사항 반영: 태양 복사 에너지를 지구 복사 에너지보다 위로 배치
         show_solar_rad = st.checkbox("태양 복사 에너지 흡수 (열권 가열)", value=False)
+        show_earth_rad = st.checkbox("지구 복사 에너지 방출", value=False)
         show_ozone = st.checkbox("오존층 생성 (성층권 자외선 흡수)", value=False)
         
         st.markdown("---")
         st.subheader("주요 현상 표시")
-        # 모두 체크 해제된 상태로 시작 (value=False)
         show_weather = st.checkbox("⛈️ 기상 현상 (대류권)", value=False)
         show_ozone_layer_marker = st.checkbox("☀️ 오존층 위치 (성층권)", value=False)
         show_meteors = st.checkbox("🌠 유성 관측 (중간권)", value=False)
@@ -138,7 +137,7 @@ with tab_atmo:
         # 고도 데이터 생성 (0 ~ 120km)
         altitude = np.linspace(0, 120, 200)
         
-        # 온도 계산 로직 (기본값은 절대영도로 설정되어 차트 범위 밖으로 숨김 처리됨)
+        # 온도 계산 로직
         temp = np.full_like(altitude, -273.15) 
         if show_earth_rad and not show_solar_rad and not show_ozone:
             temp = 15 - 1.2 * altitude 
@@ -196,7 +195,6 @@ with tab_hydro:
     
     with col_hydro_controls:
         st.subheader("환경 조건 조절")
-        # 최소값으로 시작 (value를 각 슬라이더의 min_value와 동일하게 설정)
         solar_energy = st.slider("☀️ 태양 복사 에너지 (표층 수온 °C)", min_value=5, max_value=35, value=5, step=1)
         wind_speed = st.slider("💨 바람의 세기 (m/s)", min_value=0, max_value=30, value=0, step=1)
         
